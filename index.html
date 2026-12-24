@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Helen snipe hunt</title>
-<meta name="claude:search" content="A silly children's Christmas adventure game set in the alpine village of Helen, Georgia. The player picks and dresses up one of five small explorers, walks through a market, a river bank, the woods and a waterfall, claps to hear a big colourful bird call back, peeks behind things to find it, then names it. Lines are read aloud in funny voices. Illustrated snowy dusk scenes. Also: snipe hunt, hide and seek game, character dress-up, bird finding game.">
+<meta name="claude:search" content="A silly children's Christmas adventure game set in the alpine village of Helen, Georgia. The player picks and dresses up one of five small explorers, walks through a market, a river bank, the woods and a waterfall, claps to hear a big colourful bird that loves pho noodle soup call back, peeks behind things to find it, then names it. Lines are read aloud in funny voices. Illustrated snowy dusk scenes. Also: snipe hunt, hide and seek game, character dress-up, bird finding game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Snipe Hunt"><meta name="description" content="Dress up, clap your hands and find the silliest bird in Helen, Georgia.">
 <meta property="og:title" content="The Great Helen Snipe Hunt"><meta property="og:description" content="A silly Christmas bird hunt for kids."><meta property="og:image" content="https://dcwaite.github.io/helen-snipe-hunt/share.jpg">
@@ -98,12 +98,12 @@ const ME0={sk:1,hr:1,hs:0,ht:0,hc:0,ct:0,sc:0,ex:0};
 /* the players: name and starting outfit (numbers pick from OPT above) */
 const TEAM=[['Rory',{...ME0,ht:3,hc:3,ct:0,sc:3}],['Noah',{...ME0,ht:1,hc:2,ct:3,sc:7}],['Callum',{...ME0,ht:2,hc:3,ct:1,sc:1}],['Vyvy',{...ME0,ht:5,hc:4,ct:4,sc:5}],['Tach',{...ME0,ht:4,hc:5,ct:7,sc:0}]];
 const LV=[
- {n:'Christmas market',w:2150,f:2,sp:[[330,'gifts'],[590,'barrel'],[860,'snowman'],[1130,'bush'],[1400,'gifts'],[1660,'barrel'],[1910,'bush']],go:['Psst! A giant silly bird is hiding here. Clap, and it will squawk back!','Nuh-uh! No birds here!']},
+ {n:'Christmas market',w:2150,f:2,sp:[[330,'gifts'],[590,'barrel'],[860,'snowman'],[1130,'bush'],[1400,'gifts'],[1660,'barrel'],[1910,'bush']],go:['Psst! A giant silly bird is hiding here, and it wants pho for dinner! Clap, and it will squawk back!','Nuh-uh! No birds here!']},
  {n:'Chattahoochee River',w:2300,f:2,sp:[[320,'tubes'],[590,'rock'],[850,'bush'],[1120,'tubes'],[1400,'log'],[1670,'rock'],[1930,'tubes'],[2130,'bush']],go:['Ooh, big goofy footprints! Follow those tippy toes!','Those are not my toes!'],card:'Splish splash! In summer, people float down this river on giant squishy donuts. Okay, they are tubes. I bet a snipe could fit its big feathery bottom behind one!',b:'Hey! My bottom is a normal size!'},
  {n:'Unicoi woods',w:2500,f:3,sp:[[330,'fir'],[600,'log'],[870,'rock'],[1130,'fir'],[1400,'bush'],[1660,'log'],[1920,'fir'],[2160,'rock'],[2340,'bush']],go:['Ooh, spooky dooky! Look for two shiny eyes in the dark.','I am a tree. A very handsome tree.'],card:'Into the dark, dark woods we go! Real black bears live in these mountains. If you meet one, say: excuse me, Mister Fuzzy Pants. Hold on to your lantern!',b:'I am not scared. My knees always wobble!'},
- {n:'Anna Ruby Falls',w:910,card:'Wowza! Two waterfalls, side by side. They are twins! And look, the snipe stopped for a snack. Be quieter than a mouse in fluffy slippers.',b:'Nom nom nom. Berries!'}];
-const OOPS=[['cub','Oopsie! A sleepy bear cub. Night night, Mister Fuzzy Pants!'],['raccoon','A raccoon! He says the snipe owes him a cookie.'],['squirrel','A squirrel! One acorn, two acorns, uh oh, he lost count.'],['fox','A fox! Hello, fancy pants!'],['ginger','A giant gingerbread man! Do not lick him. Okay, one lick.'],['pretzel','A pretzel as big as my head! Yum. But not a snipe.'],['cardinal','A bird! A tiny one. Wrong bird, silly goose!'],['bunny','A bunny! Boing, boing, not a snipe.']];
-const YAY=[['Gotcha, you big silly bird!','Eek! Bye bye!'],['There it is! Look at those noodle legs go!','Zoom zoom zoom!'],['Peekaboo! I see your rainbow bottom!','How rude! Bye!'],['Ha ha! Found you!','No fair! You peeked!']];
+ {n:'Anna Ruby Falls',w:910,card:'Wowza! Two waterfalls, side by side. They are twins! And look, the snipe is hungry. Good thing we packed a big bowl of pho!',b:'Sniff sniff. Is that pho? I love pho!'}];
+const OOPS=[['cub','Oopsie! A sleepy bear cub. Night night, Mister Fuzzy Pants!'],['raccoon','A raccoon! He says the snipe owes him a cookie.'],['squirrel','A squirrel! One acorn, two acorns, uh oh, he lost count.'],['fox','A fox! Hello, fancy pants!'],['ginger','A giant gingerbread man! Do not lick him. Okay, one lick.'],['pretzel','A pretzel as big as my head! Yum. But not a snipe.'],['cardinal','A bird! A tiny one. Wrong bird, silly goose!'],['pho','A bowl of pho! Still steamy. That snipe must be close!'],['bunny','A bunny! Boing, boing, not a snipe.']];
+const YAY=[['Gotcha, you big silly bird!','Eek! Bye bye!'],['There it is! Look at those noodle legs go!','No time to chat! I need noodles!'],['Peekaboo! I see your rainbow bottom!','How rude! Bye!'],['Ha ha! Found you!','No fair! You peeked!']];
 const SAY={hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forget the boat. We have a bird to catch!','Callum! Quick feet, big mittens, let us go!','Vyvy! Sparkly, sneaky, and ready for snipes!','Tach! Nobody can out tiptoe Tach!'],
  won:TEAM.map(q=>`Ladies and gentlemen, boys and birds! ${q[0]} is an official snipe finder! Hip hip, hooray!`),
  kev:'That is me! I am Kevin! Bawk!',jin:'That is me! I am Jingles! Bawk!',
@@ -118,10 +118,10 @@ const SAY={hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forge
  l0:'That squawk came from the left! Go, go, go!',
  r1:'That squawk came from the right! Ooh, getting warmer!',
  r0:'That squawk came from the right! Go, go, go!',
- lost:['Hey, where did that noodle bird go? Clap clap!','Hee hee hee!'],
- shh:'Shh! Hold the button to tiptoe. Freeze like a popsicle when it looks!',
- bust:['Busted! Let go, and freeze like a popsicle!','I saw you wiggle!'],
- fin:['Woo hoo! You made friends with a snipe! Everybody came to see. Tap the tree to decorate it.','I love you! Got any more cookies?'],
+ lost:['Hey, where did that noodle bird go? Clap clap!','Hee hee! I am off to find some pho!'],
+ shh:'Shh! Hold the button to tiptoe over with the pho. Freeze like a popsicle when it looks!',
+ bust:['Busted! Let go, and freeze like a popsicle!','I saw you wiggle! Do not spill my pho!'],
+ fin:['Woo hoo! The snipe loves pho, and now it loves you too! Everybody came to see. Tap the tree to decorate it.','Slurp! Best noodles ever! More pho, please!'],
  cert:['Ladies and gentlemen, boys and birds! We have an official snipe finder! Hip hip, hooray!','That is me! I am the snipe! Bawk!'],
  test:'Testing, testing! Is this bird on?'};
 let S={scr:'title',lv:0,got:0,done:0,me:{...TEAM[0][1]},who:0,kind:0,x:120,d:1,snd:1,read:1,orn:[],a:'',b:'',fx:330};
@@ -195,12 +195,19 @@ function kid(x,y,k,d,n,o={}){at(x,y,k,()=>{
  const a=o.clap?Math.abs(Math.sin(o.clap*14))*.5:0;
  if(o.clap){for(const e of[-1,1]){g.save();g.translate(4,-62);g.rotate(-.25+e*a);R(0,-5,30,11,q.c,5);C(32,0,7,q.b);g.restore()}}
  else{g.save();g.translate(6,-62);g.rotate(o.treat?-.1:.5+w*.12);R(0,-5,24,11,q.c,5);C(26,0,7,q.b);g.restore();
-  if(o.treat)at(38,-66,.5,()=>ginger());
+  if(o.treat)at(37,-57,.72,pho,.72*(d<0?-1:1));
   else{const lx=26,ly=-46+w*2;glow(lx,ly+13,46);P(`M26 -48v7`,'#28455c',2.5);R(lx-8,ly+4,16,20,'#ffe9a8',3);R(lx-10,ly+2,20,5,'#28455c',2);R(lx-10,ly+22,20,4,'#28455c',2);E(lx,ly+15,3,5,'#ff9130')}}
 },k*d)}
 
 function ginger(){const c='#b8692e';C(0,-52,17,c);R(-12,-42,24,30,c,9);R(-27,-38,54,12,c,6);R(-13,-20,11,24,c,5);R(2,-20,11,24,c,5);C(-6,-54,2.5,'#fff');C(6,-54,2.5,'#fff');P('M-6 -47Q0 -42 6 -47','#fff',2.5);C(0,-31,2.6,'#ff4d5e');C(0,-22,2.6,'#5fd068')}
+function pho(){ /* a steaming bowl of noodle soup, standing on y=0 */
+ for(let i=0;i<3;i++){const y=-46-(still?i*5:(t*16+i*11)%30);g.globalAlpha=Math.max(0,1-(-46-y)/32)*.75;P(`M${i*13-15} ${Math.round(y)}q6 -6 0 -12q-6 -6 0 -12`,'#fff',3.4)}g.globalAlpha=1;
+ P('M8 -36L36 -70M15 -34L44 -65','#7c3b1f',3.4);
+ R(-13,-6,26,7,'#cfe0ea',3);P('M-34 -34C-33 -10 -18 -3 0 -3C18 -3 33 -10 34 -34Z','#fff');P('M-34 -34C-33 -10 -18 -3 0 -3C-14 -8 -22 -18 -23 -34Z','#cfe0ea');P('M-32 -24C-18 -16 18 -16 32 -24','#2d6fc0',3.4);
+ E(0,-34,34,10,'#2d6fc0');E(0,-34,31,8.2,'#d98a3a');P('M-24 -34q6 -6 12 0t12 0t12 0M-19 -30q6 -5 11 0t11 0t11 0M-16 -38q6 -4 10 0t10 0','#fff3d6',3);
+ E(-14,-37,8,3.6,'#a8553f',-.2);E(-4,-39,7,3,'#b9654c',.2);E(17,-36,6,3.6,'#5fb04e');E(17,-36,3.8,2.2,'#d6f0a8');E(4,-31,4,2,'#2f8f4a',.5);E(9,-39,4,2,'#2f8f4a',-.4);C(-19,-32,2,'#e23b3b')}
 function critter(k){
+ if(k=='pho')return at(0,0,1.8,pho);
  if(k=='ginger')return at(0,0,1.7,ginger);
  if(k=='pretzel'){g.lineCap='round';for(const[c,l]of[['#7a3d14',19],['#c4742c',13]])P('M-22 -8C40 -40 50 -98 14 -92C-2 -88 -2 -88 -14 -92C-50 -98 -40 -40 22 -8',c,l);for(const[a,b]of[[-34,-74],[34,-74],[0,-22],[-30,-52],[28,-50],[-18,-93],[18,-93]])C(a,b,2.6,'#fff');return}
  if(k=='cardinal'){P('M-30 -30L-64 -8L-52 -2L-20 -20Z','#a3142a');E(0,-42,32,28,'#dc2438');P('M-10 -70L-14 -106L14 -78Z','#dc2438');C(6,-70,21,'#dc2438');E(20,-66,12,11,'#1f2a33');P('M26 -74L48 -65L26 -57Z','#ff9130');C(12,-76,4.5,'#fff');C(13,-76,2.8,'#13202a');E(-10,-42,20,13,'#a3142a',.4);return}
@@ -285,9 +292,9 @@ function draw(){
   g.save();g.translate(-cam,0);HS.slice(2,8).forEach((h,i)=>{});g.restore();
   const wide=W>=640;snipe(wide?vw*(H<480?.3:.74):vw*.5-52,wide?-40:-55,wide?1.55:Math.min(1.75,(vh-330)/215),1,{fan:1,nod:still?0:Math.sin(t*1.2)*.08});
   snowGround();g.save();const c=cam=1145+125-vw/2;g.translate(-c,0);HS.forEach((h,i)=>vis(h[0])&&house(h[0],h[1],h[2]*.72,h[3],h[4],i));for(let x=970;x<1700;x+=300)lights(x,-150,x+300,-150,20,14);g.restore();snow();return}
- if(S.scr=='fin'){cam=560-vw/2;scene(9);g.save();g.translate(-cam,0);tree(560);friends();snipe(702,46,1.05,-1,{fan:.8,nod:still?0:Math.sin(t*4)*.1});kid(438,60,1.05,1,S.me,{clap:t-clapT<1.5?t-clapT:0});fx();g.restore();snow();return}
+ if(S.scr=='fin'){cam=560-vw/2;scene(9);g.save();g.translate(-cam,0);tree(560);friends();snipe(702,46,1.05,-1,{fan:.8,nod:still?0:Math.sin(t*4)*.1});kid(438,60,1.05,1,S.me,{treat:1,clap:t-clapT<1.5?t-clapT:0});fx();g.restore();snow();return}
  scene(S.lv);g.save();g.translate(-cam,0);
- if(S.lv==3){const lk=look.m==2,b=look.m==0;at(620,40,1,()=>snipe(0,0,1.05,1,{nod:b?.75+(still?0:Math.sin(t*9)*.12):0,face:lk?-1:1,fan:lk?1:0}));if(look.m)bubble(640,-205,look.m==1?'Hmm?':'Who is there?');kid(S.fx,48-(hop>0?Math.sin(hop*Math.PI)*24:0),1.05,1,S.me,{walk:hold&&!hop,treat:1})}
+ if(S.lv==3){const lk=look.m==2,b=look.m==0;at(620,40,1,()=>snipe(0,0,1.05,1,{nod:b?.75+(still?0:Math.sin(t*9)*.12):0,face:lk?-1:1,fan:lk?1:0}));if(look.m)bubble(640,-205,look.m==1?'Sniff sniff?':'Is that pho?');kid(S.fx,48-(hop>0?Math.sin(hop*Math.PI)*24:0),1.05,1,S.me,{walk:hold&&!hop,treat:1})}
  else{tracks();const L=LV[S.lv];L.sp.forEach(([x,k],i)=>{if(!vis(x,140))return;
    E(x,8,82,10,'#0c344426');
    if(pop&&pop.i==i&&!pop.gone){const u=Math.min(1,pop.t*3),e=1-(1-u)**2;g.save();g.beginPath();g.rect(x-200,-500,400,508);g.clip();if(pop.k=='snipe')snipe(x-20,-34+150*(1-e),1,S.x>x?-1:1,{fan:1});else at(x,-62+130*(1-e)*1,.9,()=>critter(pop.k));g.restore()}
@@ -317,11 +324,11 @@ const call=(v,pan)=>{tone(620,0,.16,'triangle',v,980,pan);tone(900,.17,.38,'sawt
 const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.35,'triangle',.18));
 const N={D:293.7,F:370,G:392,A:440,B:493.9,c:523.3,d:587.3,e:659.3},ph='D1 G1.5 G.5 G2 A2 B1.5 B.5 B3 B1 A1 B1 c2 F2 A2 G2 _1 ',TUNE=(ph+ph+'d1 d1 B1 e3 d1 d1 c1 c3 c1 c1 A1 d3 c1 c1 B1 B2 _1 '+ph+'_6').trim().split(/ +/);
 function music(){let i=0,nx=ac.currentTime+.3;setInterval(()=>{if(document.hidden||ac.state!='running'){nx=ac.currentTime+.3;return}while(nx<ac.currentTime+.6){const q=TUNE[i++%TUNE.length],d=parseFloat(q.slice(1))*.27,w=Math.max(0,nx-ac.currentTime);if(N[q[0]]){tone(N[q[0]]*2,w,Math.max(.7,d*1.6),'sine',.045,0,0,mg);tone(N[q[0]],w,.5,'triangle',.02,0,0,mg)}nx+=d}},200)}
-/* every line is a recording. v2/<voice>.mp3 holds one voice's clips end to end; v2/index.json says where each starts and how long it is, by the line's id */
+/* every line is a recording. v4/<voice>.mp3 holds one voice's clips end to end; v4/index.json says where each starts and how long it is, by the line's id */
 const VO=[['b','Bella'],['p','Puck'],['c','Santa'],['f','Fable']];let vo=0,tok=0,said=[],now=null;try{vo=(+localStorage.getItem('helen-teller')||0)%4}catch{}
 const vid=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
 const got={},clips={},once=(k,f)=>got[k]||(got[k]=f().catch(e=>{delete got[k];throw e})),get=k=>fetch(k).then(q=>{if(!q.ok)throw 0;return q});
-const index=()=>once('i',()=>get('v2/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v2/${w}.mp3`).then(q=>q.arrayBuffer()));
+const index=()=>once('i',()=>get('v4/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v4/${w}.mp3`).then(q=>q.arrayBuffer()));
 const clip=(w,x)=>{const k=w+vid(x);return clips[k]||(clips[k]=Promise.all([index(),bank(w)]).then(([i,b])=>{const[o,n]=i[w][vid(x)];return new Promise((y,z)=>ac.decodeAudioData(b.slice(o,o+n),y,z))}).catch(()=>{delete clips[k];return null}))};
 const duck=on=>{if(mg)mg.gain.setTargetAtTime(on?.22:1,ac.currentTime,.15)};
 function hush(){tok++;if(now){now.onended=null;try{now.stop()}catch{}now=null}duck(0)}
