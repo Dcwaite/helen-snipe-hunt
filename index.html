@@ -139,7 +139,7 @@ const CAR0={b:0,c:0,w:0,d:0,t:0,h:0},CTABS=[['Car',['b']],['Color',['c','d']],['
 const TABS=[['Skin',['sk']],['Hair',['hs','hr']],['Hat',['ht','hc']],['Clothes',['ct','sc']],['Silly',['ex']],['Treasures',['bk','hd','pt']]];
 const ME0={sk:1,hr:1,hs:0,ht:0,hc:0,ct:0,sc:0,ex:0,bk:0,hd:0,pt:0};
 /* the players: name and starting outfit (numbers pick from OPT above); z:1 is a baby, z:2 is extra big */
-const TEAM=[['Rory',{...ME0,ht:3,hc:3,ct:0,sc:3}],['Noah',{...ME0,ht:1,hc:2,ct:3,sc:7}],['Callum',{...ME0,z:1,ht:2,hc:3,ct:1,sc:1}],['Vyvy',{...ME0,ht:5,hc:4,ct:4,sc:5}],['Tach',{...ME0,z:2,ht:4,hc:5,ct:7,sc:0}]];
+const TEAM=[['Rory',{...ME0,ht:3,hc:3,ct:0,sc:3}],['Noah',{...ME0,ht:1,hc:2,ct:3,sc:7}],['Callum',{...ME0,z:1,ht:2,hc:3,ct:1,sc:1}],['Vyvy',{...ME0,ht:5,hc:4,ct:4,sc:5}],['Thach',{...ME0,z:2,ht:4,hc:5,ct:7,sc:0}]];
 const LV=[
  {k:'market',n:'Christmas market',w:2150,f:3,sp:[[330,'gifts'],[590,'barrel'],[860,'snowman'],[1130,'bush'],[1400,'gifts'],[1660,'barrel'],[1910,'bush']],go:['Psst! A giant silly bird is hiding here. Let us catch him, and bring him home to the log cabin for pho! Clap, and he will squawk back!','Nuh-uh! No birds here!']},
  {k:'candy',n:'Candy shop',w:2200,f:3,sp:[[330,'lolly'],[590,'jar'],[860,'ginger'],[1130,'gifts'],[1400,'lolly'],[1670,'ginger'],[1900,'jar'],[2080,'lolly']],go:['Yum, a candy shop! Is he behind the lollipops? Clap for a clue!','I am a gumball. Just a normal gumball.'],card:'Sniff sniff! He ran into the candy shop! Do not lick the walls. Okay, maybe one wall.',b:'Why is somebody following me? Nobody ever follows me!'},
@@ -192,7 +192,7 @@ const OOPS=[['undies','Santa underpants! Quick, look away! Do not tell him we sa
 const YAY=[['Gotcha, you big silly bird!','Eek! Bye bye!'],['There he is! Look at those noodle legs go!','No time to chat! I need noodles!'],['Peekaboo! I see your rainbow bottom!','How rude! Bye!'],['Ha ha! Found you!','No fair! You peeked!'],['Boo! I see you, feather bottom!','Ahh! You scared my tail off!'],['Found you! You hide like a potato!','Potatoes are very good hiders!'],['Ta da! There is our bird!','No, no! I am a very fancy chicken!'],['Knock knock! Who is there? A snipe!','A snipe who? Oh no, it is me!']];
 const SAY={sd:['Ooh la la! Let us make this bird fancy for Christmas!','Yes! Make me fabulous!'],sm:['Ooh, I look fabulous!','Is it too much? No! More sparkles!','Does this make my bottom look big?','Fancy feathers! Fancy, fancy, fancy!'],so:'Merry Christmas to me!',
  got:['Gotcha! You caught the snipe!','Okay, okay! But only because you have pho!'],
- hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forget the boat. We have a bird to catch!','Baby Callum! Goo goo, ga ga, get that snipe!','Vyvy! Sparkly, sneaky, and ready for snipes!','Tach! So big and so strong! Even the trees look up to Tach!'],
+ hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forget the boat. We have a bird to catch!','Baby Callum! Goo goo, ga ga, get that snipe!','Vyvy! Sparkly, sneaky, and ready for snipes!','Thach! So big and so strong! Even the trees look up to Thach!'],
  won:TEAM.map(q=>`Ladies and gentlemen, boys and birds! ${q[0]} is an official snipe catcher! Hip hip, hooray!`),
  boop:['Hey! My beak!','Hee hee! That tickles!','Boop yourself!','Ow! Do it again!'],oops:'Oopsie doodle! Listen one more time.',bump:'Boing! Right on the bottom!',yuck:'Eww! Not in the pho!',
  hen:['Bok bok! Hello, chicken!','Look, the chicken laid an egg!','Bagawk! Silly chicken!','Excuse me, Miss Chicken!'],gold:'Wow! A golden egg! What a fancy chicken!',
@@ -706,11 +706,11 @@ const slurp=()=>{for(let i=0;i<4;i++)tone(260+i*70,i*.11,.13,'sawtooth',.09,520+
 const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.35,'triangle',.18));
 const N={D:293.7,F:370,G:392,A:440,B:493.9,c:523.3,d:587.3,e:659.3},ph='D1 G1.5 G.5 G2 A2 B1.5 B.5 B3 B1 A1 B1 c2 F2 A2 G2 _1 ',TUNE=(ph+ph+'d1 d1 B1 e3 d1 d1 c1 c3 c1 c1 A1 d3 c1 c1 B1 B2 _1 '+ph+'_6').trim().split(/ +/);
 function music(){let i=0,nx=ac.currentTime+.3;setInterval(()=>{if(document.hidden||ac.state!='running'){nx=ac.currentTime+.3;return}while(nx<ac.currentTime+.6){const q=TUNE[i++%TUNE.length],d=parseFloat(q.slice(1))*.27,w=Math.max(0,nx-ac.currentTime);if(N[q[0]]){tone(N[q[0]]*2,w,Math.max(.7,d*1.6),'sine',.045,0,0,mg);tone(N[q[0]],w,.5,'triangle',.02,0,0,mg)}nx+=d}},200)}
-/* every line is a recording. v11/<voice>.mp3 holds one voice's clips end to end; v11/index.json says where each starts and how long it is, by the line's id */
+/* every line is a recording. v12/<voice>.mp3 holds one voice's clips end to end; v12/index.json says where each starts and how long it is, by the line's id */
 const VO=[['b','Bella'],['p','Puck'],['c','Santa'],['f','Fable']];let vo=0,tok=0,said=[],now=null;try{vo=(+localStorage.getItem('helen-teller')||0)%4}catch{}
 const vid=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
 const got={},clips={},once=(k,f)=>got[k]||(got[k]=f().catch(e=>{delete got[k];throw e})),get=k=>fetch(k).then(q=>{if(!q.ok)throw 0;return q});
-const index=()=>once('i',()=>get('v11/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v11/${w}.mp3`).then(q=>q.arrayBuffer()));
+const index=()=>once('i',()=>get('v12/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v12/${w}.mp3`).then(q=>q.arrayBuffer()));
 const clip=(w,x)=>{const k=w+vid(x);return clips[k]||(clips[k]=Promise.all([index(),bank(w)]).then(([i,b])=>{const[o,n]=i[w][vid(x)];return new Promise((y,z)=>ac.decodeAudioData(b.slice(o,o+n),y,z))}).catch(()=>{delete clips[k];return null}))};
 const duck=on=>{if(mg)mg.gain.setTargetAtTime(S.scr=='play'&&M&&M.k=='bells'?0:on?.22:1,ac.currentTime,.15)};
 function hush(){tok++;if(now){now.onended=null;try{now.stop()}catch{}now=null}duck(0)}
@@ -883,7 +883,7 @@ function save(){try{localStorage.setItem('helen-place',JSON.stringify({lv:S.lv,k
 const front=()=>{const o=kept();paint($('st'),o?'tip play':'play',o?'Keep going':'Start the hunt');$('so').hidden=!o};
 $('so').onclick=()=>{A();begin()};
 $('go').onsubmit=e=>{e.preventDefault();A();const o=kept();if(o){S.got=o.got|0;next(o.lv)}else begin()};
-function start(d){try{const o=JSON.parse(localStorage.getItem('helen-kids'));const old={Callum:'Calum',Tach:'Thatch'};for(const q of TEAM){const l=o?.[q[0]]||o?.[old[q[0]]];if(l)q[1]={...fix(l),z:q[1].z}}}catch{}try{S.loot=(JSON.parse(localStorage.getItem('helen-loot'))||[]).filter(x=>LOOT.some(o=>o.id==x))}catch{S.loot=[]}try{S.car=fixCar(JSON.parse(localStorage.getItem('helen-car')))}catch{}S.me={...TEAM[0][1]};if(d&&d.scr&&d.map==4)Object.assign(S,d,{me:{...fix(d.me),z:(TEAM[d.who]||TEAM[0])[1].z},car:fixCar(d.car),loot:[...new Set([...S.loot,...(Array.isArray(d.loot)?d.loot:[])])],who:TEAM[d.who]?d.who:0});size();mini();tog();vlab();document.querySelectorAll('body>:not(#veil) [data-ic]').forEach(b=>paint(b));
+function start(d){try{const o=JSON.parse(localStorage.getItem('helen-kids'));const old={Callum:['Calum'],Thach:['Tach','Thatch']};for(const q of TEAM){const l=[q[0],...(old[q[0]]||[])].map(n=>o?.[n]).find(Boolean);if(l)q[1]={...fix(l),z:q[1].z}}}catch{}try{S.loot=(JSON.parse(localStorage.getItem('helen-loot'))||[]).filter(x=>LOOT.some(o=>o.id==x))}catch{S.loot=[]}try{S.car=fixCar(JSON.parse(localStorage.getItem('helen-car')))}catch{}S.me={...TEAM[0][1]};if(d&&d.scr&&d.map==4)Object.assign(S,d,{me:{...fix(d.me),z:(TEAM[d.who]||TEAM[0])[1].z},car:fixCar(d.car),loot:[...new Set([...S.loot,...(Array.isArray(d.loot)?d.loot:[])])],who:TEAM[d.who]?d.who:0});size();mini();tog();vlab();document.querySelectorAll('body>:not(#veil) [data-ic]').forEach(b=>paint(b));
  if(S.scr=='hunt'||S.scr=='falls'){const f=S.fx;level(S.lv,1);S.fx=f}else if(S.scr=='play')level(S.lv,1);else if(S.scr=='card')next(S.lv);else if(S.scr=='fin'){ui();say('Tap the bowls to slurp, and the tree to decorate it.','',1)}else ui();
  A();if(S.scr=='title')talk(SAY.hi[vo],SAY.no);
  requestAnimationFrame(n=>{last=n;loop(n)})}
