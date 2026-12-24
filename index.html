@@ -96,7 +96,7 @@ const OPT={
 const TABS=[['Skin',['sk']],['Hair',['hs','hr']],['Hat',['ht','hc']],['Clothes',['ct','sc']],['Silly',['ex']]];
 const ME0={sk:1,hr:1,hs:0,ht:0,hc:0,ct:0,sc:0,ex:0};
 /* the players: name and starting outfit (numbers pick from OPT above) */
-const TEAM=[['Rory',{...ME0,ht:3,hc:3,ct:0,sc:3}],['Noah',{...ME0,ht:1,hc:2,ct:3,sc:7}],['Calum',{...ME0,ht:2,hc:3,ct:1,sc:1}],['Vyvy',{...ME0,ht:5,hc:4,ct:4,sc:5}],['Thatch',{...ME0,ht:4,hc:5,ct:7,sc:0}]];
+const TEAM=[['Rory',{...ME0,ht:3,hc:3,ct:0,sc:3}],['Noah',{...ME0,ht:1,hc:2,ct:3,sc:7}],['Callum',{...ME0,ht:2,hc:3,ct:1,sc:1}],['Vyvy',{...ME0,ht:5,hc:4,ct:4,sc:5}],['Tach',{...ME0,ht:4,hc:5,ct:7,sc:0}]];
 const LV=[
  {n:'Christmas market',w:2150,f:2,sp:[[330,'gifts'],[590,'barrel'],[860,'snowman'],[1130,'bush'],[1400,'gifts'],[1660,'barrel'],[1910,'bush']],go:['Psst! A giant silly bird is hiding here. Clap, and it will squawk back!','Nuh-uh! No birds here!']},
  {n:'Chattahoochee River',w:2300,f:2,sp:[[320,'tubes'],[590,'rock'],[850,'bush'],[1120,'tubes'],[1400,'log'],[1670,'rock'],[1930,'tubes'],[2130,'bush']],go:['Ooh, big goofy footprints! Follow those tippy toes!','Those are not my toes!'],card:'Splish splash! In summer, people float down this river on giant squishy donuts. Okay, they are tubes. I bet a snipe could fit its big feathery bottom behind one!',b:'Hey! My bottom is a normal size!'},
@@ -104,7 +104,7 @@ const LV=[
  {n:'Anna Ruby Falls',w:910,card:'Wowza! Two waterfalls, side by side. They are twins! And look, the snipe stopped for a snack. Be quieter than a mouse in fluffy slippers.',b:'Nom nom nom. Berries!'}];
 const OOPS=[['cub','Oopsie! A sleepy bear cub. Night night, Mister Fuzzy Pants!'],['raccoon','A raccoon! He says the snipe owes him a cookie.'],['squirrel','A squirrel! One acorn, two acorns, uh oh, he lost count.'],['fox','A fox! Hello, fancy pants!'],['ginger','A giant gingerbread man! Do not lick him. Okay, one lick.'],['pretzel','A pretzel as big as my head! Yum. But not a snipe.'],['cardinal','A bird! A tiny one. Wrong bird, silly goose!'],['bunny','A bunny! Boing, boing, not a snipe.']];
 const YAY=[['Gotcha, you big silly bird!','Eek! Bye bye!'],['There it is! Look at those noodle legs go!','Zoom zoom zoom!'],['Peekaboo! I see your rainbow bottom!','How rude! Bye!'],['Ha ha! Found you!','No fair! You peeked!']];
-const SAY={hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forget the boat. We have a bird to catch!','Calum! Quick feet, big mittens, let us go!','Vyvy! Sparkly, sneaky, and ready for snipes!','Thatch! Nobody can out tiptoe Thatch!'],
+const SAY={hey:['Rory! The bravest snipe hunter in all of Georgia!','Noah! Forget the boat. We have a bird to catch!','Callum! Quick feet, big mittens, let us go!','Vyvy! Sparkly, sneaky, and ready for snipes!','Tach! Nobody can out tiptoe Tach!'],
  won:TEAM.map(q=>`Ladies and gentlemen, boys and birds! ${q[0]} is an official snipe finder! Hip hip, hooray!`),
  kev:'That is me! I am Kevin! Bawk!',jin:'That is me! I am Jingles! Bawk!',
  hi:['Well hello there, snipe hunter! I smell adventure. Or maybe that is my socks.','Gather round! We are looking for a bird with noodle legs and a bottom full of rainbows.','Ho ho ho! Have you seen a giant silly bird? It ate all my cookies!','Ahem! I am a very serious snipe expert. Boop!'],
@@ -317,11 +317,11 @@ const call=(v,pan)=>{tone(620,0,.16,'triangle',v,980,pan);tone(900,.17,.38,'sawt
 const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.35,'triangle',.18));
 const N={D:293.7,F:370,G:392,A:440,B:493.9,c:523.3,d:587.3,e:659.3},ph='D1 G1.5 G.5 G2 A2 B1.5 B.5 B3 B1 A1 B1 c2 F2 A2 G2 _1 ',TUNE=(ph+ph+'d1 d1 B1 e3 d1 d1 c1 c3 c1 c1 A1 d3 c1 c1 B1 B2 _1 '+ph+'_6').trim().split(/ +/);
 function music(){let i=0,nx=ac.currentTime+.3;setInterval(()=>{if(document.hidden||ac.state!='running'){nx=ac.currentTime+.3;return}while(nx<ac.currentTime+.6){const q=TUNE[i++%TUNE.length],d=parseFloat(q.slice(1))*.27,w=Math.max(0,nx-ac.currentTime);if(N[q[0]]){tone(N[q[0]]*2,w,Math.max(.7,d*1.6),'sine',.045,0,0,mg);tone(N[q[0]],w,.5,'triangle',.02,0,0,mg)}nx+=d}},200)}
-/* every line is a recording. v/<voice>.mp3 holds one voice's clips end to end; v/index.json says where each starts and how long it is, by the line's id */
+/* every line is a recording. v2/<voice>.mp3 holds one voice's clips end to end; v2/index.json says where each starts and how long it is, by the line's id */
 const VO=[['b','Bella'],['p','Puck'],['c','Santa'],['f','Fable']];let vo=0,tok=0,said=[],now=null;try{vo=(+localStorage.getItem('helen-teller')||0)%4}catch{}
 const vid=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
 const got={},clips={},once=(k,f)=>got[k]||(got[k]=f().catch(e=>{delete got[k];throw e})),get=k=>fetch(k).then(q=>{if(!q.ok)throw 0;return q});
-const index=()=>once('i',()=>get('v/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v/${w}.mp3`).then(q=>q.arrayBuffer()));
+const index=()=>once('i',()=>get('v2/index.json').then(q=>q.json())),bank=w=>once(w,()=>get(`v2/${w}.mp3`).then(q=>q.arrayBuffer()));
 const clip=(w,x)=>{const k=w+vid(x);return clips[k]||(clips[k]=Promise.all([index(),bank(w)]).then(([i,b])=>{const[o,n]=i[w][vid(x)];return new Promise((y,z)=>ac.decodeAudioData(b.slice(o,o+n),y,z))}).catch(()=>{delete clips[k];return null}))};
 const duck=on=>{if(mg)mg.gain.setTargetAtTime(on?.22:1,ac.currentTime,.15)};
 function hush(){tok++;if(now){now.onended=null;try{now.stop()}catch{}now=null}duck(0)}
@@ -385,6 +385,9 @@ cv.onpointerdown=e=>{A();const x=e.clientX/s+cam,y=(e.clientY-(H-150*s))/s;
  if(S.scr=='fin'){const m=140*Math.max(0,(y+420)/420);if(y<-12&&Math.abs(x-560)<m){S.orn.push([x,y,rnd(7)]);if(S.orn.length>60)S.orn.shift();tone([523,587,659,784,880][rnd(5)],0,.5,'sine',.2);burst(x,y,8)}else burst(x,y,14);return}
  if(S.scr!='hunt'||pop||run)return;const i=LV[S.lv].sp.findIndex(([q])=>Math.abs(q-x)<78&&y>-160&&y<45);
  if(i>=0){const q=LV[S.lv].sp[i][0];want=i;tgt=q+(S.x<q?-1:1)*92;if(Math.abs(S.x-q)<=100)peek(i)}else{want=-1;tgt=x}};
+/* phones hold all sound until the first touch, so it is lined up at load and released by any touch, anywhere */
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,()=>A(),true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac)A()});
 const drop=()=>{hold=0;keys={}};for(const e of['pointerup','pointercancel','blur'])addEventListener(e,drop);
 oncontextmenu=e=>{if(e.target.tagName!='INPUT')e.preventDefault()};
 $('lt').onpointerdown=()=>{A();keys.l=1};$('rt').onpointerdown=()=>{A();keys.r=1};
@@ -417,8 +420,9 @@ $('dr').onclick=()=>{A();dress();talk(SAY.dress)};
 const vlab=()=>$('vb').textContent='Voice: '+VO[vo][1];vlab();
 $('vb').onclick=()=>{A();vo=(vo+1)%4;try{localStorage.setItem('helen-teller',vo)}catch{}S.read=1;tog();vlab();talk(SAY.hi[vo],SAY.no)};
 $('go').onsubmit=e=>{e.preventDefault();A();level(0)};
-function start(d){try{const o=JSON.parse(localStorage.getItem('helen-kids'));for(const q of TEAM)if(o?.[q[0]])q[1]=fix(o[q[0]])}catch{}S.me={...TEAM[0][1]};if(d&&d.scr)Object.assign(S,d,{me:fix(d.me),who:TEAM[d.who]?d.who:0});size();mini();tog();
+function start(d){try{const o=JSON.parse(localStorage.getItem('helen-kids'));const old={Callum:'Calum',Tach:'Thatch'};for(const q of TEAM){const l=o?.[q[0]]||o?.[old[q[0]]];if(l)q[1]=fix(l)}}catch{}S.me={...TEAM[0][1]};if(d&&d.scr)Object.assign(S,d,{me:fix(d.me),who:TEAM[d.who]?d.who:0});size();mini();tog();
  if(S.scr=='hunt'||S.scr=='falls'){const f=S.fx;level(S.lv,1);S.fx=f}else if(S.scr=='card')next(S.lv);else if(S.scr=='fin'){ui();say('Tap the tree to decorate it.','',1)}else ui();
+ A();if(S.scr=='title')talk(SAY.hi[vo],SAY.no);
  requestAnimationFrame(n=>{last=n;loop(n)})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
