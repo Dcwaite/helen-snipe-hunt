@@ -1,6 +1,12 @@
 # The Great Helen Snipe Hunt
 
-A silly Christmas bird hunt for kids, set in Helen, Georgia. Follow the storybook through ten hiding places and seven mini-games, build a car, find 26 treasures to wear, catch the snipe, bring him home to the log cabin for pho, and dress him up for Christmas. It is a plain web page: `index.html` holds the game and `v12/` holds the recorded voices.
+A silly adventure game for kids who cannot read yet, with two adventures and a page of mini-games.
+
+- **Helen, Georgia:** follow the storybook through ten snowy hiding places, build a car, catch the snipe, bring him home to the log cabin for pho, and dress him up for Christmas.
+- **Murphy, North Carolina:** hike with the pet snipe past horses, chickens, Farmer Biscuit and Uncle Ben to find a runaway snipe egg, and help it hatch at the barn party.
+- **Mini-games:** fifteen of the games on their own.
+
+There are 40 treasures to find and wear. It is a plain web page: `index.html` holds the game and its music, and `v14/` holds the recorded voices.
 
 Play it at https://dcwaite.github.io/helen-snipe-hunt/
 
